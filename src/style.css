@@ -2422,7 +2422,7 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
   position: absolute;
   z-index: 20;
   top: 21%;
-  left: 16%;
+  left: 50%;
   transform: translate(-50%, -50%);
   width: 50%;
   max-width: 250px;

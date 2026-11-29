@@ -764,6 +764,96 @@ function createSurpriseCard(day: number): string {
     `;
   }
 
+  // DAG 19 – CHRISTMAS MEME
+  if (day === 19) {
+    return `
+      <div class="surprise-card surprise-card-19">
+        <button type="button" class="meme-close-19" aria-label="Sluiten">×</button>
+
+        <h2>🎅 Christmas Meme of the Day</h2>
+        <p class="meme-intro-19">A little Christmas humor for you...</p>
+
+        <img
+          src="${asset("images/verassingen/iedereen/xmasmeme.webp")}"
+          alt="Christmas meme"
+          class="christmas-meme-19"
+        />
+      </div>
+    `;
+  }
+
+  // DAG 23 – EMOJI CHRISTMAS RIDDLE
+  if (day === 23) {
+    const riddles = [
+      { emoji: "🏠 👦 🪤 🎄", answer: "Home Alone" },
+      { emoji: "💚 😠 🎅 🎁", answer: "The Grinch" },
+      { emoji: "🚂 ❄️ 🔔 🎅", answer: "The Polar Express" },
+      { emoji: "🧝‍♂️ 🍝 🍬 🎄", answer: "Elf" },
+      { emoji: "💀 🎃 🎄 ❤️", answer: "The Nightmare Before Christmas" },
+    ];
+
+    return `
+      <div class="surprise-card surprise-card-23">
+        <button type="button" class="riddle-close-23" aria-label="Sluiten">×</button>
+
+        <h2>🎄 Emoji Christmas Riddles</h2>
+        <p class="riddle-intro-23">
+          Kun jij raden welke kerstfilm bij de emoji's hoort?
+        </p>
+
+        <div class="christmas-riddles">
+          ${riddles
+            .map(
+              (riddle, index) => `
+            <div class="christmas-riddle">
+              <p class="riddle-number">RAADSEL ${index + 1}</p>
+              <p class="riddle-emoji">${riddle.emoji}</p>
+
+              <button type="button" class="riddle-reveal-23">
+                ONTHUL ANTWOORD
+              </button>
+
+              <p class="riddle-answer-23" hidden>${riddle.answer}</p>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // DAG 24 – A CHRISTMAS WISH
+  if (day === 24) {
+    return `
+      <div class="surprise-card surprise-card-24">
+        <button type="button" class="wish-close-24" aria-label="Sluiten">×</button>
+
+        <div class="christmas-wish">
+          <span class="wish-decoration">✨ 🎄 ✨</span>
+          <h2>A Little Christmas Wish</h2>
+
+          <p>
+            Ik wens je een kerst vol warmte, gezelligheid,
+            liefde en heel veel mooie momenten.
+          </p>
+
+          <p>
+            Dat het nieuwe jaar gevuld mag zijn met
+            nieuwe avonturen, mooie herinneringen,
+            heel veel gelach en alles waar je blij van wordt.
+          </p>
+
+          <p class="wish-ending">
+            You deserve all the good things. ❤️
+          </p>
+
+          <span class="wish-decoration">❄️ ✨ ❄️</span>
+        </div>
+      </div>
+    `;
+  }
+
   const surprise = personalSurprises[day];
 
   if (!surprise) {
@@ -913,6 +1003,49 @@ setupDrinkBook();
 document.querySelector(".calendar")?.addEventListener("click", (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
+
+  // Dag 24 – kerstwens sluiten
+  const wishClose = target.closest<HTMLButtonElement>(".wish-close-24");
+
+  if (wishClose) {
+    wishClose.closest(".window-24")?.classList.remove("open");
+    return;
+  }
+
+  // Dag 23 – antwoord onthullen
+  const riddleButton = target.closest<HTMLButtonElement>(".riddle-reveal-23");
+
+  if (riddleButton) {
+    const riddleWindow = riddleButton.closest(".window-23");
+
+    if (!riddleWindow?.classList.contains("open")) return;
+
+    const answer = riddleButton.nextElementSibling;
+
+    if (answer) {
+      answer.removeAttribute("hidden");
+      riddleButton.textContent = "ANTWOORD ONTHULD ✓";
+      riddleButton.disabled = true;
+    }
+
+    return;
+  }
+
+  // Dag 23 – sluiten
+  const riddleClose = target.closest<HTMLButtonElement>(".riddle-close-23");
+
+  if (riddleClose) {
+    riddleClose.closest(".window-23")?.classList.remove("open");
+    return;
+  }
+
+  // Dag 19 – meme sluiten
+  const memeClose19 = target.closest<HTMLButtonElement>(".meme-close-19");
+
+  if (memeClose19) {
+    memeClose19.closest(".window-19")?.classList.remove("open");
+    return;
+  }
 
   // Dag 18 – sluiten
   const factClose = target.closest<HTMLButtonElement>(".fact-close");

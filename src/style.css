@@ -2490,6 +2490,72 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 }
 
 /* =====================================
+   DAG 19 – CHRISTMAS MEME
+===================================== */
+
+.window-19 {
+  isolation: auto;
+}
+
+.window-19 .surprise-card-19 {
+  position: absolute;
+  z-index: 20;
+  top: 38%;
+  left: 32%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  max-width: 250px;
+  max-height: 82%;
+  overflow-y: auto;
+  padding: 12px;
+  background: #3b202b;
+  border: 2px solid #c49a58;
+  border-radius: 12px;
+  color: #fce8c8;
+  text-align: center;
+  pointer-events: none;
+}
+
+.window-19.open .surprise-card-19 {
+  pointer-events: auto;
+}
+
+.surprise-card-19 h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 10px;
+  margin: 4px 25px 5px;
+}
+
+.meme-intro-19 {
+  font-size: 12px;
+  margin: 5px 0 12px;
+}
+
+.christmas-meme-19 {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.meme-close-19 {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  z-index: 30;
+  width: 25px;
+  height: 25px;
+  border: none;
+  border-radius: 50%;
+  background: #832a3d;
+  color: #fce8c8;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* =====================================
    DAG 20 - WELKE KERSTFILM BEN JIJ?
 ===================================== */
 
@@ -2651,6 +2717,106 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 }
 
 /* =====================================
+   DAG 23 – EMOJI CHRISTMAS RIDDLE
+===================================== */
+
+.window-23 {
+  isolation: auto;
+}
+
+.window-23 .surprise-card-23 {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  max-width: 250px;
+  max-height: 50%;
+  overflow-y: auto;
+  padding: 6px;
+  background: #3b202b;
+  border: 2px solid #c49a58;
+  border-radius: 18px;
+  color: #fce8c8;
+  text-align: center;
+  pointer-events: none;
+}
+
+.window-23.open .surprise-card-23 {
+  pointer-events: auto;
+}
+
+.surprise-card-23 h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 10px;
+  margin: 4px 25px 6px;
+}
+
+.riddle-intro-23 {
+  font-size: 10px;
+  margin: 5px 0 5px;
+}
+
+.christmas-riddle {
+  background: #51303a;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 5px;
+}
+
+.riddle-number {
+  font-size: 6px;
+  letter-spacing: 2px;
+  color: #d6ad70;
+  margin: 0 0 5px;
+}
+
+.riddle-emoji {
+  font-size: 20px;
+  margin: 5px 0 9px;
+}
+
+.riddle-reveal-23 {
+  padding: 6px 6px;
+  border: 1px solid #c49a58;
+  border-radius: 10px;
+  background: #832a3d;
+  color: #fce8c8;
+  font-family: "Nunito", sans-serif;
+  font-size: 7px;
+  cursor: pointer;
+}
+
+.riddle-reveal-23:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.riddle-answer-23 {
+  color: #e7c68e;
+  font-weight: bold;
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.riddle-close-23 {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  z-index: 30;
+  width: 25px;
+  height: 25px;
+  border: none;
+  border-radius: 50%;
+  background: #832a3d;
+  color: #fce8c8;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* =====================================
    DAG 22 – getekend kaartje
 ===================================== */
 
@@ -2719,6 +2885,77 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
         12 12,
       pointer;
   }
+}
+
+/* =====================================
+   DAG 24 – A CHRISTMAS WISH
+===================================== */
+
+.window-24 {
+  isolation: auto;
+}
+
+.window-24 .surprise-card-24 {
+  position: absolute;
+  z-index: 20;
+  top: 60%;
+  left: 32%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  max-width: 300px;
+  padding: 18px 14px;
+  background: #3b202b;
+  border: 2px solid #c49a58;
+  border-radius: 12px;
+  color: #fce8c8;
+  text-align: center;
+  pointer-events: none;
+}
+
+.window-24.open .surprise-card-24 {
+  pointer-events: auto;
+}
+
+.christmas-wish h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 15px;
+  margin: 12px 0 6px;
+}
+
+.christmas-wish p {
+  font-family: "Nunito", sans-serif;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+.wish-decoration {
+  display: block;
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.christmas-wish .wish-ending {
+  color: #d6ad70;
+  font-family: "DM Serif Display", serif;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+.wish-close-24 {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  z-index: 30;
+  width: 25px;
+  height: 25px;
+  border: none;
+  border-radius: 50%;
+  background: #832a3d;
+  color: #fce8c8;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 /* =====================================

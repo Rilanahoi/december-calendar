@@ -581,7 +581,8 @@ function createSurpriseCard(day: number): string {
 
     return `
       <div class="surprise-card surprise-card-20 movie-quiz-card">
-        <div class="movie-quiz" data-answers="[]">
+    <div class="movie-quiz" data-answers="[]">
+  <button type="button" class="movie-quiz-close" aria-label="Sluiten">×</button>
           <p class="movie-quiz-kicker">KERSTFILM QUIZ</p>
           <h2>Welke kerstfilm ben jij?</h2>
           <p class="movie-quiz-intro">
@@ -636,6 +637,38 @@ function createSurpriseCard(day: number): string {
             </button>
           </div>
         </div>
+      </div>
+    `;
+  }
+
+  // DAG 25 – Persoonlijke coupon
+  if (day === 25) {
+    const frontCoupon =
+      recipientId === "jais"
+        ? "Jaiscoupon.png"
+        : recipientId === "marjon"
+          ? "Marjoncoupon.png"
+          : "Coupon.png";
+
+    return `
+      <div class="surprise-card surprise-card-25">
+       <p class="coupon-intro">Een klein cadeautje 🎁</p>
+        <button
+          type="button"
+          class="coupon-flip"
+          aria-label="Draai de coupon om"
+          aria-pressed="false"
+        >
+          <span class="coupon-flip-inner">
+            <span class="coupon-face coupon-front">
+              <img src="${asset(`images/verassingen/iedereen/${frontCoupon}`)}" alt="Jouw persoonlijke coupon">
+            </span>
+            <span class="coupon-face coupon-back">
+              <img src="${asset("images/verassingen/iedereen/Couponback.png")}" alt="Achterkant van de coupon">
+            </span>
+          </span>
+        </button>
+        <p class="coupon-hint">Klik op de coupon om hem om te draaien ✨</p>
       </div>
     `;
   }
@@ -788,9 +821,29 @@ setupDrinkBook();
 // Eén klikfunctie voor alle deuren en raampjes
 document.querySelector(".calendar")?.addEventListener("click", (event) => {
   const target = event.target;
-
   if (!(target instanceof Element)) return;
 
+  // Coupon omdraaien – dag 25
+  const couponButton = target.closest<HTMLButtonElement>(".coupon-flip");
+
+  if (couponButton) {
+    const couponWindow = couponButton.closest(".window-25");
+
+    if (!couponWindow?.classList.contains("open")) return;
+
+    const flipped = couponButton.classList.toggle("is-flipped");
+    couponButton.setAttribute("aria-pressed", String(flipped));
+    return;
+  }
+
+  // Kerstfilmquiz sluiten
+  const movieClose = target.closest<HTMLButtonElement>(".movie-quiz-close");
+
+  if (movieClose) {
+    const movieWindow = movieClose.closest(".window-20");
+    movieWindow?.classList.remove("open");
+    return;
+  }
   const spotifyButton = target.closest<HTMLAnchorElement>(".spotify-button");
 
   if (spotifyButton) {

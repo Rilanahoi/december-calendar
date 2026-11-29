@@ -3,7 +3,7 @@
 :root {
   font-family: "Nunito", sans-serif;
   color: #000000;
-  background: #eee5d8;
+  background: #d4b48a;
   font-synthesis: none;
 }
 
@@ -30,7 +30,7 @@ body {
 .eyebrow {
   font-size: 10px;
   letter-spacing: 4px;
-  color: #927c6c;
+  color: #131313;
   font-weight: 700;
 }
 
@@ -39,11 +39,11 @@ h1 {
   font-size: clamp(42px, 7vw, 64px);
   font-weight: 400;
   margin: 12px 0 5px;
-  color: #503b37;
+  color: #a30606;
 }
 
 .subtitle {
-  color: #907c70;
+  color: #000000;
   font-size: 14px;
   letter-spacing: 1px;
 }
@@ -88,7 +88,7 @@ h1 {
   transform: translate(-50%, -50%);
   width: 12%;
   padding: 2px;
-  background: #417241;
+  background: #274d16;
   border-radius: 8px;
   text-align: center;
   z-index: 0;
@@ -2528,6 +2528,86 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 }
 
 /* =====================================
+   DAG 25 – FLIP COUPON
+===================================== */
+
+.window-25 {
+  isolation: auto;
+}
+
+.window-25 .surprise-card-25 {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  max-width: 250px;
+  padding: 8px;
+  background: #164d26;
+  border: 2px solid #c49a58;
+  border-radius: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.window-25.open .surprise-card-25 {
+  pointer-events: auto;
+}
+
+.coupon-flip {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.coupon-flip-inner {
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+}
+
+.coupon-flip.is-flipped .coupon-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.coupon-face {
+  grid-area: 1 / 1;
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.coupon-face img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.coupon-back {
+  transform: rotateY(180deg);
+}
+
+.coupon-hint {
+  margin: 8px 0 2px;
+  color: #fce8c8;
+  font-size: 11px;
+  font-family: "Nunito", sans-serif;
+}
+.coupon-intro {
+  color: #fce8c8;
+  font-family: "DM Serif Display", serif;
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+/* =====================================
    MOBIEL
    (De lettergroottes van de kaartjes staan nu in cqw en schalen vanzelf
    mee met de kalender. Voorheen dwong dit blok op telefoons alle titels
@@ -2566,7 +2646,30 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
   }
 }
 ===================================== */
+/* Kruisje kerstfilmquiz */
+.movie-quiz {
+  position: relative;
+}
 
+.movie-quiz-close {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  z-index: 30;
+  width: 25px;
+  height: 25px;
+  border: none;
+  border-radius: 50%;
+  background: #832a3d;
+  color: #fce8c8;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.movie-quiz-close:hover {
+  background: #a13b50;
+}
 /* FOOTER */
 
 footer {

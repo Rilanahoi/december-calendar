@@ -733,6 +733,37 @@ function createSurpriseCard(day: number): string {
     `;
   }
 
+  // DAG 18 – RANDOM CHRISTMAS FACT
+  if (day === 18) {
+    return `
+      <div class="surprise-card surprise-card-18">
+      <button type="button" class="fact-close" aria-label="Sluiten">×</button>
+        <h2>🎄 Wist je dat...</h2>
+        <p class="fact-intro">
+          Tijd voor een random kerstfeitje!
+        </p>
+
+        <div class="christmas-fact">
+          <div class="fact-hidden">
+            <span>🎁</span>
+            <p>Er staat een kerstverrassing voor je klaar...</p>
+            <button type="button" class="fact-reveal">
+              ONTHUL HET FEITJE
+            </button>
+          </div>
+
+          <div class="fact-revealed" hidden>
+            <p>
+              In Japan is KFC voor veel mensen een populaire kerstmaaltijd!
+              Sommige families bestellen hun kerstbucket zelfs weken van tevoren. 🍗
+            </p>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   const surprise = personalSurprises[day];
 
   if (!surprise) {
@@ -883,11 +914,38 @@ document.querySelector(".calendar")?.addEventListener("click", (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
 
+  // Dag 18 – sluiten
+  const factClose = target.closest<HTMLButtonElement>(".fact-close");
+
+  if (factClose) {
+    factClose.closest(".window-18")?.classList.remove("open");
+    return;
+  }
+
   // Dag 17 – sluiten
   const opinionClose = target.closest<HTMLButtonElement>(".opinion-close");
 
   if (opinionClose) {
     opinionClose.closest(".window-17")?.classList.remove("open");
+    return;
+  }
+
+  // Dag 18 – kerstfeitje onthullen
+  const factButton = target.closest<HTMLButtonElement>(".fact-reveal");
+
+  if (factButton) {
+    const factWindow = factButton.closest(".window-18");
+
+    if (!factWindow?.classList.contains("open")) return;
+
+    const hidden = factWindow.querySelector(".fact-hidden");
+    const revealed = factWindow.querySelector(".fact-revealed");
+
+    if (hidden && revealed) {
+      hidden.setAttribute("hidden", "");
+      revealed.removeAttribute("hidden");
+    }
+
     return;
   }
 
@@ -948,6 +1006,25 @@ document.querySelector(".calendar")?.addEventListener("click", (event) => {
 
     if (!spotifyWindow?.classList.contains("open")) {
       event.preventDefault();
+      return;
+    }
+
+    // Dag 18 – kerstfeitje onthullen
+    const factButton = target.closest<HTMLButtonElement>(".fact-reveal");
+
+    if (factButton) {
+      const factWindow = factButton.closest(".window-18");
+
+      if (!factWindow?.classList.contains("open")) return;
+
+      const hidden = factWindow.querySelector(".fact-hidden");
+      const revealed = factWindow.querySelector(".fact-revealed");
+
+      if (hidden && revealed) {
+        hidden.setAttribute("hidden", "");
+        revealed.removeAttribute("hidden");
+      }
+
       return;
     }
   }

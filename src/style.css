@@ -1217,7 +1217,7 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
   border: 3px solid #832a3d;
   border-radius: 9px;
   padding: 9px;
-  color: #49352f;
+  color: #000000;
   box-shadow: 0 5px 18px #24120e55;
   font-family: "Nunito", sans-serif;
 }
@@ -1276,7 +1276,7 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 }
 
 .drink-cover-decoration {
-  color: #a67d42;
+  color: #6e1a1a;
   font-size: 22px;
   margin: 10px 0;
 }
@@ -1293,6 +1293,7 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
   font-family: "DM Serif Display", serif;
   font-size: 12px;
   line-height: 1.5;
+  color: #832a3d;
 }
 
 .drink-recipe {
@@ -1307,7 +1308,7 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 
 .drink-recipe-number {
   text-align: center;
-  color: #a67d42;
+  color: #000000;
   font-size: 8px;
   letter-spacing: 1px;
   margin: 0;
@@ -1323,6 +1324,7 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 
 .drink-recipe-subtitle {
   text-align: center;
+  color: #832a3d;
   font-size: 10px;
   font-style: italic;
   margin: 3px 0 8px;
@@ -1331,9 +1333,9 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 .drink-recipe-meta {
   text-align: center;
   font-size: 9px;
-  color: #8a6a51;
-  border-top: 1px solid #e5d3c0;
-  border-bottom: 1px solid #e5d3c0;
+  color: #641f1c;
+  border-top: 1px solid #e68d2f;
+  border-bottom: 1px solid #e28b2d;
   padding: 5px 0;
   margin-bottom: 9px;
 }
@@ -1354,10 +1356,15 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
 
 .drink-recipe li {
   font-size: 10px;
+  color: #832a3d;
+
   line-height: 1.4;
   margin-bottom: 4px;
 }
 
+.drink-book p {
+  color: #5a0202;
+}
 .drink-recipe-source {
   display: block;
   color: #832a3d;

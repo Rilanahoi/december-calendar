@@ -218,7 +218,8 @@ function createSurpriseCard(day: number): string {
   // Persoonlijk Spotify-nummer op dag 10
   if (day === 10) {
     const spotifyTracks: Record<string, string> = {
-      annie: "https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b",
+      annie:
+        "https://open.spotify.com/track/1gv4xPanImH17bKZ9rOveR?si=4a0ee49f28884660",
       jais: "https://open.spotify.com/track/4zP7ADsgJgHGY6VzxbNp1z",
       vero: "https://open.spotify.com/track/2Tf9Zw167rkeEgq2t9JWpn",
       marjon: "https://open.spotify.com/track/7MeD7vt3AEmW2mQd0jzelq",

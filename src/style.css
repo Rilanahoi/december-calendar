@@ -2294,6 +2294,113 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
     transform: translateY(0);
   }
 }
+/* =====================================
+   DAG 17 – UNPOPULAR CHRISTMAS OPINIONS
+===================================== */
+
+.window-17 {
+  isolation: auto;
+}
+
+.window-17 .surprise-card-17 {
+  position: absolute;
+  z-index: 20;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  max-width: 250px;
+  max-height: 66%;
+  overflow-y: auto;
+  padding: 12px;
+  background: #3b202b;
+  border: 2px solid #c49a58;
+  border-radius: 12px;
+  color: #fce8c8;
+  text-align: center;
+  pointer-events: none;
+}
+
+.window-17.open .surprise-card-17 {
+  pointer-events: auto;
+}
+
+.surprise-card-17 h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 15px;
+  margin: 4px 0 6px;
+}
+
+.opinion-intro {
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+
+.christmas-opinion {
+  padding: 9px;
+  margin-bottom: 5px;
+  background: #51303a;
+  border-radius: 8px;
+}
+
+.opinion-number {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #d6ad70;
+  margin: 0 0 4px;
+}
+
+.opinion-text {
+  font-size: 13px;
+  font-weight: bold;
+  margin: 4px 0 9px;
+}
+
+.opinion-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.opinion-vote {
+  padding: 5px 10px;
+  border: 1px solid #c49a58;
+  border-radius: 10px;
+  background: transparent;
+  color: #fce8c8;
+  font-family: "Nunito", sans-serif;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.opinion-vote.selected {
+  background: #c49a58;
+  color: #3b202b;
+  font-weight: bold;
+}
+
+.opinion-answer {
+  font-size: 10px;
+  min-height: 8px;
+  margin: 2px 0 0;
+  color: #e7c68e;
+}
+
+.opinion-close {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  z-index: 30;
+  width: 25px;
+  height: 25px;
+  border: none;
+  border-radius: 50%;
+  background: #832a3d;
+  color: #fce8c8;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
 
 /* =====================================
    DAG 20 - WELKE KERSTFILM BEN JIJ?

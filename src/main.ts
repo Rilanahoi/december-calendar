@@ -685,6 +685,54 @@ function createSurpriseCard(day: number): string {
     `;
   }
 
+  // DAG 17 – UNPOPULAR CHRISTMAS OPINIONS
+  if (day === 17) {
+    const opinions = [
+      "Kerstliedjes mogen al vanaf 1 november.",
+      "Gourmetten is eigenlijk helemaal niet zo leuk.",
+      "Home Alone is de beste kerstfilm ooit.",
+      "Een kerstboom zonder gekleurde lampjes is saai.",
+      "Kerst is leuker als je helemaal niets hoeft te doen.",
+    ];
+
+    return `
+      <div class="surprise-card surprise-card-17">
+      <button type="button" class="opinion-close" aria-label="Sluiten">×</button>
+        <h2>🎄 Unpopular Christmas Opinions</h2>
+        <p class="opinion-intro">
+          Tijd om eerlijk te zijn... Ben jij het eens of oneens?
+        </p>
+
+        <div class="christmas-opinions">
+          ${opinions
+            .map(
+              (opinion, index) => `
+            <div class="christmas-opinion">
+              <p class="opinion-number">OPINION ${index + 1}</p>
+
+              <div class="opinion-row">
+                <p class="opinion-text">${opinion}</p>
+
+                <div class="opinion-buttons">
+                  <button type="button" class="opinion-vote" data-vote="eens">
+                    EENS
+                  </button>
+                  <button type="button" class="opinion-vote" data-vote="oneens">
+                    ONEENS
+                  </button>
+                </div>
+              </div>
+
+              <p class="opinion-answer"></p>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
   const surprise = personalSurprises[day];
 
   if (!surprise) {
@@ -834,6 +882,43 @@ setupDrinkBook();
 document.querySelector(".calendar")?.addEventListener("click", (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
+
+  // Dag 17 – sluiten
+  const opinionClose = target.closest<HTMLButtonElement>(".opinion-close");
+
+  if (opinionClose) {
+    opinionClose.closest(".window-17")?.classList.remove("open");
+    return;
+  }
+
+  // Dag 17 – Unpopular Christmas Opinions
+  const opinionButton = target.closest<HTMLButtonElement>(".opinion-vote");
+
+  if (opinionButton) {
+    const opinionWindow = opinionButton.closest(".window-17");
+
+    if (!opinionWindow?.classList.contains("open")) return;
+
+    const opinion = opinionButton.closest(".christmas-opinion");
+    if (!opinion) return;
+
+    opinion.querySelectorAll(".opinion-vote").forEach((button) => {
+      button.classList.remove("selected");
+      button.setAttribute("aria-pressed", "false");
+    });
+
+    opinionButton.classList.add("selected");
+    opinionButton.setAttribute("aria-pressed", "true");
+
+    const answer = opinion.querySelector(".opinion-answer");
+    if (answer) {
+      answer.textContent =
+        opinionButton.dataset.vote === "eens"
+          ? "Jij bent het EENS! 👀"
+          : "Jij bent het ONEENS! 👀";
+    }
+    return;
+  }
 
   // Coupon omdraaien – dag 25
   const couponButton = target.closest<HTMLButtonElement>(".coupon-flip");

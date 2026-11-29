@@ -3065,6 +3065,16 @@ Gebruik voor tekst "cqw" in plaats van "px" (px / 7,6 = cqw).
   }
 }
 
+@media (max-width: 768px) {
+  .window-3 {
+    z-index: 20;
+  }
+
+  .window-7 {
+    z-index: 10;
+  }
+}
+
 /* =====================================
    OPTIONEEL (staat uit): geopende kaartjes op mobiel vergroten.
    Om het te proberen: verwijder de commentaarmarkering vóór en na het

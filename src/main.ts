@@ -101,6 +101,10 @@ const surprises: Record<string, Record<number, Surprise>> = {
       text: "En deze banger van een foto niet vergeten",
       image: "/images/verassingen/jais/dag14.JPG",
     },
+    21: {
+      text: "Merry xmas snow globe",
+      image: "/images/verassingen/jais/Snowglobe.png",
+    },
   },
 
   vero: {
@@ -127,6 +131,10 @@ const surprises: Record<string, Record<number, Surprise>> = {
       text: "al 100 jaar vriendinnen <3",
       image: "/images/verassingen/vero/dag14.JPG",
     },
+    21: {
+      text: "Merry xmas game!",
+      image: "/images/verassingen/vero/verokaart.png",
+    },
   },
   marjon: {
     1: {
@@ -151,6 +159,10 @@ const surprises: Record<string, Record<number, Surprise>> = {
     14: {
       text: "en het bordspel niet vergeten hihihi",
       image: "/images/verassingen/marjon/dag14.JPG",
+    },
+    21: {
+      text: "Merry xmas painting!",
+      image: "/images/verassingen/marjon/marjonkaart.png",
     },
   },
 };

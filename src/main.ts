@@ -3,7 +3,7 @@ import { createWordleHTML, setupWordle } from "./wordle";
 import { createDrinkBookHTML, setupDrinkBook } from "./drinks-book";
 
 // Lock-systeem adventskalender
-const TEST_UNLOCKED_DAY: number | null = 25;
+const TEST_UNLOCKED_DAY: number | null = null;
 
 function getUnlockedDay(): number {
   if (TEST_UNLOCKED_DAY !== null) {
